@@ -1,0 +1,60 @@
+{{- $name := include "flightwise.name" . -}}
+apiVersion: v1
+kind: Service
+metadata: {name: {{ $name }}-mysql}
+spec:
+  clusterIP: None
+  selector: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: mysql}
+  ports: [{name: mysql, port: 3306, targetPort: mysql}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: {{ $name }}-mysql}
+spec:
+  serviceName: {{ $name }}-mysql
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: mysql}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: mysql}
+    spec:
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{ toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: mysql
+          image: {{ include "flightwise.image" (dict "root" . "component" "mysql") | quote }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          args: {{ required "mysql.args must contain the MySQL server command" .Values.mysql.args | toYaml | nindent 12 }}
+          ports: [{name: mysql, containerPort: 3306}]
+          env:
+            {{- range $key := list "MYSQL_ROOT_PASSWORD" "PROFILE_DB_PASSWORD" "DATASET_DB_PASSWORD" "ANALYTICS_DB_PASSWORD" }}
+            - name: {{ $key }}
+              valueFrom: {secretKeyRef: {name: {{ $.Values.existingSecret }}, key: {{ $key }}}}
+            {{- end }}
+          startupProbe:
+            exec:
+              command: [sh, -c, 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --protocol=TCP -h127.0.0.1 -uroot -e "SELECT 1" >/dev/null']
+            periodSeconds: 5
+            failureThreshold: 48
+          readinessProbe:
+            exec:
+              command: [sh, -c, 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --protocol=TCP -h127.0.0.1 -uroot -e "SELECT 1" >/dev/null']
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            tcpSocket: {port: mysql}
+            periodSeconds: 20
+          volumeMounts: [{name: data, mountPath: /var/lib/mysql}]
+          resources: {{ toYaml .Values.mysql.resources | nindent 12 }}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        {{- if .Values.mysql.storageClass }}
+        storageClassName: {{ .Values.mysql.storageClass | quote }}
+        {{- end }}
+        resources:
+          requests: {storage: {{ .Values.mysql.storageSize }}}

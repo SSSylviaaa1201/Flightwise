@@ -1,0 +1,2 @@
+﻿group_id,origin,destination,flight_date,flight_number,airline,departure,arrival,total_price,passengers,travel_mode,price_scope,available_seats,flight_available_seats,inventory_pool,offer_id
+P,PEK,SHA,2026-12-12,FWP0,SYNTHETIC acceptance airline,08:00,09:40,500,3,together,party_total,3,,economy,FWP0

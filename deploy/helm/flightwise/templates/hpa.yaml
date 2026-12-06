@@ -1,0 +1,20 @@
+{{- if .Values.apps.enabled -}}
+{{- $root := . -}}
+{{- range $component, $config := omit .Values.apps "enabled" }}
+{{- if $config.autoscaling.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: {{ include "flightwise.name" $root }}-{{ $component }}}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: {{ include "flightwise.name" $root }}-{{ $component }}}
+  minReplicas: {{ $config.autoscaling.minReplicas }}
+  maxReplicas: {{ $config.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: {{ $config.autoscaling.cpuPercent }}}
+{{- end }}
+{{- end }}
+{{- end }}

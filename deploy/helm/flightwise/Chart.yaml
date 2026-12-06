@@ -1,0 +1,6 @@
+apiVersion: v2
+name: flightwise
+description: Historical flight analysis and budget optimization with three independent APIs
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

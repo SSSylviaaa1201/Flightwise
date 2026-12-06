@@ -1,0 +1,61 @@
+# Actual OCI pull endpoint and namespace. Alibaba ECS values are in deploy/alibaba/.
+imageRegistry: registry.example.com/flightwise
+imageTag: "0.1.0"
+# Optional per-component sha256 digests take precedence over imageTag.
+imageDigests: {}
+imagePullPolicy: IfNotPresent
+existingSecret: flightwise-secrets
+imagePullSecrets: []
+apps:
+  # Disable all three APIs and their HPAs while restoring the database/uploads.
+  enabled: true
+  profile:
+    replicas: 1
+    deploymentStrategy: {}
+    resources:
+      requests: {cpu: 100m, memory: 128Mi}
+      limits: {cpu: "1", memory: 256Mi}
+    autoscaling: {enabled: true, minReplicas: 1, maxReplicas: 3, cpuPercent: 60}
+  dataset:
+    replicas: 1
+    resources:
+      requests: {cpu: 250m, memory: 256Mi}
+      limits: {cpu: "2", memory: 1Gi}
+    autoscaling: {enabled: false}
+  analytics:
+    replicas: 1
+    deploymentStrategy: {}
+    resources:
+      requests: {cpu: 250m, memory: 256Mi}
+      limits: {cpu: "2", memory: 768Mi}
+    autoscaling: {enabled: true, minReplicas: 1, maxReplicas: 3, cpuPercent: 60}
+frontend:
+  # The frontend also requires apps.enabled so its API upstreams exist.
+  enabled: true
+  replicas: 1
+  deploymentStrategy: {}
+  # Optional: verified kube-dns Service IPv4 ClusterIP. Empty keeps the original
+  # static upstream config. Explicitly set it only after checking this cluster.
+  resolver: ""
+  clusterDomain: cluster.local
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+mysql:
+  args: [mysqld, --innodb-buffer-pool-size=512M]
+  storageSize: 8Gi
+  storageClass: ""
+  resources:
+    requests: {cpu: 250m, memory: 768Mi}
+    limits: {cpu: "2", memory: 1536Mi}
+uploads:
+  storageSize: 4Gi
+  storageClass: ""
+ingress:
+  enabled: false
+  className: traefik
+  host: ""
+  annotations: {}
+  tls:
+    enabled: false
+    secretName: flightwise-tls

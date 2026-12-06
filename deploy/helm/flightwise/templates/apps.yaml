@@ -1,0 +1,109 @@
+{{- if .Values.apps.enabled -}}
+{{- $root := . -}}
+{{- $name := include "flightwise.name" . -}}
+{{- if or (ne (int .Values.apps.dataset.replicas) 1) .Values.apps.dataset.autoscaling.enabled -}}
+{{- fail "Dataset uses a ReadWriteOnce upload volume: keep one replica and disable its autoscaling" -}}
+{{- end -}}
+{{- range $component, $config := omit .Values.apps "enabled" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-{{ $component }}
+  labels: {app.kubernetes.io/instance: {{ $root.Release.Name }}, app.kubernetes.io/component: {{ $component }}}
+spec:
+  {{- if not $config.autoscaling.enabled }}
+  replicas: {{ $config.replicas }}
+  {{- end }}
+  {{- if eq $component "dataset" }}
+  strategy: {type: Recreate}
+  {{- else }}
+  {{- with $config.deploymentStrategy }}
+  strategy: {{ toYaml . | nindent 4 }}
+  {{- end }}
+  {{- end }}
+  selector:
+    matchLabels: {app.kubernetes.io/instance: {{ $root.Release.Name }}, app.kubernetes.io/component: {{ $component }}}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/instance: {{ $root.Release.Name }}, app.kubernetes.io/component: {{ $component }}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000}
+      {{- with $root.Values.imagePullSecrets }}
+      imagePullSecrets: {{ toYaml . | nindent 8 }}
+      {{- end }}
+      initContainers:
+        - name: wait-for-mysql
+          image: {{ include "flightwise.image" (dict "root" $root "component" $component) | quote }}
+          imagePullPolicy: {{ $root.Values.imagePullPolicy }}
+          command: [python, -c]
+          args:
+            - |
+              import socket, time
+              for attempt in range(120):
+                  try:
+                      with socket.create_connection(("{{ $name }}-mysql", 3306), timeout=2):
+                          break
+                  except OSError:
+                      time.sleep(2)
+              else:
+                  raise SystemExit("MySQL is not reachable")
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+      containers:
+        - name: {{ $component }}
+          image: {{ include "flightwise.image" (dict "root" $root "component" $component) | quote }}
+          imagePullPolicy: {{ $root.Values.imagePullPolicy }}
+          ports: [{name: http, containerPort: 8000}]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          env:
+            - {name: APP_ENV, value: production}
+            - name: JWT_SECRET
+              valueFrom: {secretKeyRef: {name: {{ $root.Values.existingSecret }}, key: JWT_SECRET}}
+            - name: {{ upper $component }}_DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: {{ $root.Values.existingSecret }}, key: {{ upper $component }}_DB_PASSWORD}}
+            - name: {{ upper $component }}_DATABASE_URL
+              value: {{ printf "mysql+pymysql://%s:$(%s_DB_PASSWORD)@%s-mysql/%s_db?charset=utf8mb4" $component (upper $component) $name $component | quote }}
+            {{- if eq $component "dataset" }}
+            - {name: STORAGE_DIR, value: /app/runtime/uploads}
+            - {name: RUN_DATASET_WORKER, value: "true"}
+            {{- range $key := list "FLIGGY_APP_KEY" "FLIGGY_APP_SECRET" "FLIGGY_SESSION" "FLIGGY_SUB_CHANNEL" "SERPAPI_API_KEY" "DUFFEL_ACCESS_TOKEN" "AMADEUS_CLIENT_ID" "AMADEUS_CLIENT_SECRET" "AMADEUS_ENV" }}
+            - name: {{ $key }}
+              valueFrom:
+                secretKeyRef: {name: {{ $root.Values.existingSecret }}, key: {{ $key }}, optional: true}
+            {{- end }}
+            {{- end }}
+            {{- if eq $component "analytics" }}
+            - {name: DATASET_URL, value: "http://{{ $name }}-dataset:8000"}
+            - {name: PROFILE_URL, value: "http://{{ $name }}-profile:8000"}
+            {{- end }}
+          startupProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 5
+          resources: {{ toYaml $config.resources | nindent 12 }}
+          {{- if eq $component "dataset" }}
+          volumeMounts: [{name: uploads, mountPath: /app/runtime/uploads}]
+          {{- end }}
+      {{- if eq $component "dataset" }}
+      volumes: [{name: uploads, persistentVolumeClaim: {claimName: {{ $name }}-uploads}}]
+      {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: {{ $name }}-{{ $component }}}
+spec:
+  selector: {app.kubernetes.io/instance: {{ $root.Release.Name }}, app.kubernetes.io/component: {{ $component }}}
+  ports: [{name: http, port: 8000, targetPort: http}]
+{{- end }}
+{{- end }}

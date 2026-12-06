@@ -1,0 +1,85 @@
+name: flightwise
+x-build-proxy: &build-proxy
+  HTTP_PROXY: ${BUILD_HTTP_PROXY:-}
+  HTTPS_PROXY: ${BUILD_HTTPS_PROXY:-}
+  NO_PROXY: localhost,127.0.0.1,host.docker.internal
+  PIP_FIND_LINKS: ${BUILD_PIP_FIND_LINKS:-}
+  PIP_NO_INDEX: ${BUILD_PIP_NO_INDEX:-}
+  PIP_TRUSTED_HOST: ${BUILD_PIP_TRUSTED_HOST:-}
+x-api-healthcheck: &api-healthcheck
+  test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=4)"]
+  interval: 10s
+  timeout: 5s
+  retries: 18
+  start_period: 20s
+services:
+  mysql:
+    build: {context: ., dockerfile: deploy/mysql/Dockerfile}
+    command: ["mysqld", "--innodb-buffer-pool-size=512M"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    env_file: .env
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -uroot -e 'SELECT 1' >/dev/null"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+  profile:
+    build: {context: ., dockerfile: services/profile/Dockerfile, args: *build-proxy}
+    environment:
+      APP_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      PROFILE_DATABASE_URL: mysql+pymysql://profile:${PROFILE_DB_PASSWORD:?Set PROFILE_DB_PASSWORD}@mysql/profile_db?charset=utf8mb4
+    depends_on: {mysql: {condition: service_healthy}}
+    healthcheck: *api-healthcheck
+    restart: unless-stopped
+  dataset:
+    build: {context: ., dockerfile: services/dataset/Dockerfile, args: *build-proxy}
+    environment:
+      APP_ENV: production
+      JWT_SECRET: ${JWT_SECRET}
+      DATASET_DATABASE_URL: mysql+pymysql://dataset:${DATASET_DB_PASSWORD:?Set DATASET_DB_PASSWORD}@mysql/dataset_db?charset=utf8mb4
+      STORAGE_DIR: /app/runtime/uploads
+      RUN_DATASET_WORKER: "true"
+      FLIGGY_APP_KEY: ${FLIGGY_APP_KEY:-}
+      FLIGGY_APP_SECRET: ${FLIGGY_APP_SECRET:-}
+      FLIGGY_SESSION: ${FLIGGY_SESSION:-}
+      FLIGGY_SUB_CHANNEL: ${FLIGGY_SUB_CHANNEL:-}
+      SERPAPI_API_KEY: ${SERPAPI_API_KEY:-}
+      DUFFEL_ACCESS_TOKEN: ${DUFFEL_ACCESS_TOKEN:-}
+      AMADEUS_CLIENT_ID: ${AMADEUS_CLIENT_ID:-}
+      AMADEUS_CLIENT_SECRET: ${AMADEUS_CLIENT_SECRET:-}
+      AMADEUS_ENV: ${AMADEUS_ENV:-test}
+    volumes: ["uploads:/app/runtime/uploads"]
+    depends_on: {mysql: {condition: service_healthy}}
+    healthcheck: *api-healthcheck
+    restart: unless-stopped
+  analytics:
+    build: {context: ., dockerfile: services/analytics/Dockerfile, args: *build-proxy}
+    environment:
+      APP_ENV: production
+      JWT_SECRET: ${JWT_SECRET}
+      ANALYTICS_DATABASE_URL: mysql+pymysql://analytics:${ANALYTICS_DB_PASSWORD:?Set ANALYTICS_DB_PASSWORD}@mysql/analytics_db?charset=utf8mb4
+      DATASET_URL: http://dataset:8000
+      PROFILE_URL: http://profile:8000
+    depends_on: {mysql: {condition: service_healthy}}
+    healthcheck: *api-healthcheck
+    restart: unless-stopped
+  frontend:
+    build: {context: ., dockerfile: frontend/Dockerfile, args: *build-proxy}
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      profile: {condition: service_healthy}
+      dataset: {condition: service_healthy}
+      analytics: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+volumes:
+  mysql-data:
+  uploads:

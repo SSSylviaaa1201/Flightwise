@@ -1,0 +1,402 @@
+{
+  "final_source_sha256": "bd82b8436fdc11a8326ab817761e579244343ca09db979f1d37cc0660f760f64",
+  "original_file_count": 79,
+  "files": [
+    {
+      "path": "README.txt",
+      "sha256": "880c38812270ce26b91b205da65f41d25893204f3bac039fb86b80816dac12ae",
+      "bytes": 511
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "0ea86e2082bb6a2ea480370c4b3488024bd4434a44d9c75743aa911ef1b2b962",
+      "bytes": 3442
+    },
+    {
+      "path": "deploy/alibaba/compose.demo.yaml",
+      "sha256": "6bbe291af4cbeb00a2675d75bcabd763390441c8dcc11594e4e3868a8063c18f",
+      "bytes": 3799
+    },
+    {
+      "path": "deploy/helm/flightwise/Chart.yaml",
+      "sha256": "34c33488769bba85ff4f04705c547b12797bf147e1827fbf5e686cea76f9ec58",
+      "bytes": 177
+    },
+    {
+      "path": "deploy/helm/flightwise/templates/_helpers.tpl",
+      "sha256": "7af763628dbb30af802e00a4947c9ba73ca3b0e094d2c9a726a3c101fc7cbc80",
+      "bytes": 645
+    },
+    {
+      "path": "deploy/helm/flightwise/templates/apps.yaml",
+      "sha256": "b1521c08a5f4e05ececab3a64fd25232c8a8bef04e43b1c72c41c2e34d611cd3",
+      "bytes": 4942
+    },
+    {
+      "path": "deploy/helm/flightwise/templates/frontend.yaml",
+      "sha256": "003c060b358723fd8e6acca3bd214875b7dcdabdf09ff5b8026991670329d275",
+      "bytes": 4158
+    },
+    {
+      "path": "deploy/helm/flightwise/templates/hpa.yaml",
+      "sha256": "9381744f9899c5e4f5db2ffd1e40969baf3227ff3403a88444ebd0222780f65d",
+      "bytes": 712
+    },
+    {
+      "path": "deploy/helm/flightwise/templates/ingress.yaml",
+      "sha256": "e5c3f63495c1e2465e4afaddf947bf7c1aff53b1934998dcdc59a6179ce24f3e",
+      "bytes": 834
+    },
+    {
+      "path": "deploy/helm/flightwise/templates/mysql.yaml",
+      "sha256": "a6edf734dbf01c0087c00e429b0adf7c03657dee79295fcbfbd95969f05687eb",
+      "bytes": 2502
+    },
+    {
+      "path": "deploy/helm/flightwise/templates/storage.yaml",
+      "sha256": "ea141e9d8b22fd8cecc8b06b385507be131bc1ba997065fa2243919834b88935",
+      "bytes": 376
+    },
+    {
+      "path": "deploy/helm/flightwise/values.yaml",
+      "sha256": "ca390fd79170444a70b40474f0513d319c1b049738372db8aa23cc7edf67227e",
+      "bytes": 1853
+    },
+    {
+      "path": "deploy/mysql/Dockerfile",
+      "sha256": "56b7018c3235368361538a1225d3d0dc827ca7ba7c6506e56edf5960b62499a6",
+      "bytes": 321
+    },
+    {
+      "path": "deploy/mysql/initialize.sh",
+      "sha256": "51b03dea1575789b7623e7f3ded6bcfb1b2c3e3130f07db534ca605625fbba64",
+      "bytes": 1167
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "sha256": "fac41ba20a27d963b9648ca9a61659e3cb5582259bca86867160ffbbab4bc3e5",
+      "bytes": 342
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "947b4f11b89291783dc0a2fce678d64548d23c3e1de0077b0c7695f5ca968dc9",
+      "bytes": 333
+    },
+    {
+      "path": "frontend/nginx.conf",
+      "sha256": "4280ef3480962578b4d58f6289fe8e78756b24b4405e72167b60496452851dbe",
+      "bytes": 567
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "93d5605e447826475dfffc91cb7bbd6ca84c09c934198afb8ef5b06d85a9bcf1",
+      "bytes": 416
+    },
+    {
+      "path": "frontend/pnpm-lock.yaml",
+      "sha256": "31892b16be5760436755676cbd156ed1b8da4893e71d1d868db9a6cce002688c",
+      "bytes": 23192
+    },
+    {
+      "path": "frontend/pnpm-workspace.yaml",
+      "sha256": "d6d0c24446d91ef762d37c6ba801bb516e65d7055aa9f8027fcd457409a97ce1",
+      "bytes": 50
+    },
+    {
+      "path": "frontend/src/DataManagement.tsx",
+      "sha256": "fb477199013ac0d27b77276782446a11b3ec67aeff57d4bd6d0e7b677b4889c6",
+      "bytes": 7490
+    },
+    {
+      "path": "frontend/src/FlightSearch.tsx",
+      "sha256": "f3159607b1abb35e10d8ff7e36bb82f59d90aed4de11850704048efc34019cd7",
+      "bytes": 30383
+    },
+    {
+      "path": "frontend/src/PlanVisuals.tsx",
+      "sha256": "3de5f190f82fec12c2d32d810955980f93658ec675ef701baee0380c1a708156",
+      "bytes": 4320
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "sha256": "2567a24ffb24ab9fdfc7f864a40d03f85d9c7f04ce732d722ab89f816106bca8",
+      "bytes": 29656
+    },
+    {
+      "path": "frontend/src/planVisualData.ts",
+      "sha256": "f706a921d77394ca6b0a5120cd9edc8c774ce8261e9764503a7fc82227260f9d",
+      "bytes": 4090
+    },
+    {
+      "path": "frontend/src/style.css",
+      "sha256": "2b70a65bf50b1e86c62c5d13f4efe4077094d97075c5e4434b651a901e3d93c2",
+      "bytes": 40130
+    },
+    {
+      "path": "frontend/src/travelPreferences.ts",
+      "sha256": "1e86153ba71a9969e32eb37e1f33f0f945e9c5df97a5f87980523ce276ff4e4a",
+      "bytes": 1492
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "a2bbbecb4e98e5809ff436020b5272b6336a17f305b6e3d077b4e8a4eb6d891b",
+      "bytes": 251
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "sha256": "247b8267dabc382d4c213b48f4e2c0a72e0293a65fb8f359fee0817ac573e9a2",
+      "bytes": 259
+    },
+    {
+      "path": "handoff_tools/build_images.py",
+      "sha256": "a1f69397f67bcea66dc6fba2f79ed6b422fcef52640def849207fbccc1a967bc",
+      "bytes": 2366
+    },
+    {
+      "path": "handoff_tools/patch_serpapi_key.py",
+      "sha256": "ce0bdc2289aac40b61d0be6ffe0993a841ec0dc3e7ebd11a0d1f2610378df47e",
+      "bytes": 884
+    },
+    {
+      "path": "platform_core/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "platform_core/auth.py",
+      "sha256": "26234f1980074f547464b094061fede242a3114632ceb60dee6c90ba9856a8e5",
+      "bytes": 1402
+    },
+    {
+      "path": "platform_core/config.py",
+      "sha256": "5f6af67a013a015be4293eef3ac500c5025f55c3469f7914eac93b4f5319f3f6",
+      "bytes": 1381
+    },
+    {
+      "path": "platform_core/db.py",
+      "sha256": "7538f71dc37a6ac530093b57bf953ce1b93781da390d365bd474d8420dbdb85d",
+      "bytes": 967
+    },
+    {
+      "path": "platform_core/flight_groups.py",
+      "sha256": "29e0d6ffcfe3ec07abc9c0c96d3a9408e811e252ed424945bb0192cb445955f9",
+      "bytes": 813
+    },
+    {
+      "path": "platform_core/web.py",
+      "sha256": "0498839fcbd07d9f60b35f4ba8d58ec7bccc2ab8643bce1037f13a1014167e41",
+      "bytes": 688
+    },
+    {
+      "path": "pytest.ini",
+      "sha256": "c809c969ec7e11b9ff37784e9c6fcc0b7c5148d168e18b05aed797e03fbd6ead",
+      "bytes": 27
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "309db37b8da4d40ff36bf04d587b416a52a6ec9b115739e062372fb4adc8dea3",
+      "bytes": 658
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "c2492f75f751178f897f5754b002d63c2b5e3e2bd82100a0f3e824505aba8cc0",
+      "bytes": 176
+    },
+    {
+      "path": "samples/SOURCE.md",
+      "sha256": "e12d06272f337b9cc19719c483cd31bf0d0fef646c011c84dae8dd479318440a",
+      "bytes": 521
+    },
+    {
+      "path": "samples/flights_2022-01-01.csv",
+      "sha256": "901ff05eac53209c51cb3d9f9f3ff2ee6a2768d8a939e7e53994fcaad635f8ac",
+      "bytes": 412595
+    },
+    {
+      "path": "scripts/configure_local.py",
+      "sha256": "7843b65f180855b08c777144fb95d9091d95e2b2ec040508b052a75d82f9feed",
+      "bytes": 996
+    },
+    {
+      "path": "scripts/configure_serpapi.py",
+      "sha256": "f4b1752f6580a8fdda27e8fa963725fb348805c779c54d38a9a82ba0bada30f1",
+      "bytes": 1837
+    },
+    {
+      "path": "scripts/dev.py",
+      "sha256": "81445ae33f3561c124d467490df372b1f0285ce60e4474595acb92d95310dcef",
+      "bytes": 3699
+    },
+    {
+      "path": "scripts/prepare_sample.py",
+      "sha256": "b031a211b05cd65af15da63733f68e055b05aa19887f248e40f50d42e0a0c30d",
+      "bytes": 575
+    },
+    {
+      "path": "services/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "services/analytics/Dockerfile",
+      "sha256": "9fbe6725499dea402f04155174530e14fb13588e363e083bd4870abe48a1838b",
+      "bytes": 531
+    },
+    {
+      "path": "services/analytics/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "services/analytics/main.py",
+      "sha256": "0e42a3a1569864fbb03ad23c093375899f3b207b3f2e94df6a69d6b843c5d720",
+      "bytes": 13304
+    },
+    {
+      "path": "services/analytics/optimizer.py",
+      "sha256": "bdd9d9a0c07f91d69b9815c20b815e8019c7277888fd1fc3188bbaaf7f258978",
+      "bytes": 20118
+    },
+    {
+      "path": "services/analytics/report.py",
+      "sha256": "94b074a553b3e3ab12deb34ca1d869ba644b5395637e1245f54590fd6328a8ca",
+      "bytes": 9574
+    },
+    {
+      "path": "services/dataset/Dockerfile",
+      "sha256": "a7e3b1eff6aeb93fac2534f4e42b1381372ebffab1116ee389f1cfa14ba1fdff",
+      "bytes": 554
+    },
+    {
+      "path": "services/dataset/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "services/dataset/flight_provider.py",
+      "sha256": "1768effaa3be3d4af926b3ad12ac624da4ecae063a2e4e81e4d7e83044045a8f",
+      "bytes": 10210
+    },
+    {
+      "path": "services/dataset/flight_providers.py",
+      "sha256": "cd8e28d7094798a13b9867bef6a93bf7164b740a674445469bf94f216db73083",
+      "bytes": 12850
+    },
+    {
+      "path": "services/dataset/flight_search.py",
+      "sha256": "e3e69b1c1c66934e786d4d4e4e7c9448060922b2fd7fe205f863e991cfb58844",
+      "bytes": 13456
+    },
+    {
+      "path": "services/dataset/ingest.py",
+      "sha256": "e78f2961ae268c8061c36618a6623ae2a893f2fdd365359abce83e6635e1514b",
+      "bytes": 11521
+    },
+    {
+      "path": "services/dataset/main.py",
+      "sha256": "166f7a362918f3085de6cf47194140dd975302103fce2bce05eb07388544860c",
+      "bytes": 9417
+    },
+    {
+      "path": "services/dataset/migrate.py",
+      "sha256": "81b069c7c3e1f6d10e0fb3f6a6791f0408e2b85e8905b4f8c55d3ab7a26c12cb",
+      "bytes": 480
+    },
+    {
+      "path": "services/dataset/mock_quotes.py",
+      "sha256": "1ec90b6b4285b506e0adabcb00d5e9f85b20c9361b74bfe2f5188a11865e99c7",
+      "bytes": 1441
+    },
+    {
+      "path": "services/dataset/models.py",
+      "sha256": "0c427023ea50098aa46f6959f6cd07d241c3b2fb1e53c51e29698caf9079ad74",
+      "bytes": 4329
+    },
+    {
+      "path": "services/dataset/quote_files.py",
+      "sha256": "a216bb647c4c495468ce4066764bd7ac3e6bbc0cbfbe0c4d91138a82cd83bda6",
+      "bytes": 2490
+    },
+    {
+      "path": "services/dataset/worker.py",
+      "sha256": "327e69a45e5d154bb28fefa04ef316b92bef314041d96f8775a688fe2dbfae1b",
+      "bytes": 1498
+    },
+    {
+      "path": "services/profile/Dockerfile",
+      "sha256": "f5b1811f8ae3904bc44d6fc156db124f620b33ec34e153805b24dae69c68c360",
+      "bytes": 525
+    },
+    {
+      "path": "services/profile/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "services/profile/main.py",
+      "sha256": "7f365c01804c62f486d9f6f8198784c4969e7161a471f9e905c56b353b75bc95",
+      "bytes": 4397
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "688d89ea4a30685f7350f81f8ef59a37c28fd4606e74747c756317193216a282",
+      "bytes": 175
+    },
+    {
+      "path": "tests/test_api.py",
+      "sha256": "c440bb186337ea1d66ed450cf9b90d8139e932725a878687a0310543d38ae072",
+      "bytes": 1924
+    },
+    {
+      "path": "tests/test_flight_providers.py",
+      "sha256": "9e07e5ce5eba4135239053617ac605f03f49c36938342a8532222a8c5f5bb31f",
+      "bytes": 6286
+    },
+    {
+      "path": "tests/test_flight_search.py",
+      "sha256": "0eb260aa4ec3c6a4b9509ba047652046bd7ed9d8bae9ab907305dfcb471a1764",
+      "bytes": 9959
+    },
+    {
+      "path": "tests/test_ingest.py",
+      "sha256": "0a8c5e5c8e7ede69eaae45611b1c1029373cea80c3fa2051a621b4eda5bb3ad9",
+      "bytes": 1275
+    },
+    {
+      "path": "tests/test_mock_mvp.py",
+      "sha256": "79d4e200bde96b399782ee2c05a073cdec5cdbf0982360f0acde71aa5128a8c6",
+      "bytes": 469
+    },
+    {
+      "path": "tests/test_optimizer.py",
+      "sha256": "130717e3d94b8e00454f4bc9b0b4152361de659398a6f87cfe8860c69ca0c0fa",
+      "bytes": 1355
+    },
+    {
+      "path": "tests/test_quote_excel.py",
+      "sha256": "9784caba638c0687a323db36b912b90224b4e16febbf13282c7e35da47cdf655",
+      "bytes": 4569
+    },
+    {
+      "path": "tests/test_report.py",
+      "sha256": "801e87cab53decda70d87881a8c90122a27fae3ebf2b3cf58a03caa4d7666165",
+      "bytes": 693
+    },
+    {
+      "path": "tests/test_serpapi.py",
+      "sha256": "6ac1b9f8dda29160993134d90137a79e834dd88d1d96d367e49b60d6d0f7edab",
+      "bytes": 1849
+    },
+    {
+      "path": "启动新版航策.command",
+      "sha256": "19857753d1a990b67d93c2bdecb28fb2b4e345a0bda32d4c9a0251d01b74405b",
+      "bytes": 574
+    },
+    {
+      "path": "配置真实报价.command",
+      "sha256": "c8ca22b548edb7267990ec2225c671ae0059ae6962784f11b7d9070a98fecf12",
+      "bytes": 141
+    }
+  ],
+  "application_source_unchanged": true
+}

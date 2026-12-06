@@ -1,0 +1,43 @@
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+*.private.yaml
+*.private.yml
+values.local.yaml
+values.local.yml
+*.pem
+*.key
+*.p12
+*.pfx
+kubeconfig*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+.pnpm-store/
+
+# User data, generated secrets, logs and database backups
+runtime/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+backups/
+
+# Local tools and editor files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
